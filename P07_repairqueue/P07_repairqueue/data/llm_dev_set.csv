@@ -1,0 +1,11 @@
+DevID,Text,gold_symptom_category,gold_data_loss_risk,gold_safety_issue
+DEV-01,"Clicking noise from the drive, files open slowly. Backup last ran three months ago.",storage,true,false
+DEV-02,"Display stays black, external monitor works.",display,false,false
+DEV-03,Office apps crash on start.,software,false,false
+DEV-04,"Laptop only works while plugged in. Battery looks swollen, the case does not close.",battery,false,true
+DEV-05,SMART warning about the SSD at boot. User has no backup of the thesis data on it.,storage,true,false
+DEV-06,Update failed and the system boots into recovery mode. Data is backed up to the cloud.,software,false,false
+DEV-07,Power button needs several presses. Important project files only exist on this disk.,other,true,false
+DEV-08,No network after the last update.,network,false,false
+DEV-09,Fan is very loud. Important project files only exist on this disk.,other,true,false
+DEV-10,Login loop after password change.,software,false,false

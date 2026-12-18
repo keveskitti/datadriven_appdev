@@ -1,0 +1,10 @@
+PartCode,PartName,UnitCostHUF,StockQty
+PT-BAT,Laptop battery (generic),28000,3
+PT-SSD,SSD 512 GB,22000,6
+PT-RAM,RAM module 16 GB,18000,4
+PT-KBD,Laptop keyboard,15000,0
+PT-SCR,"Laptop display panel 14""",65000,0
+PT-PSU,Desktop power supply 500 W,21000,2
+PT-FAN,Cooling fan,6000,5
+PT-PHS,Phone screen assembly,48000,0
+PT-NONE,No part needed (software or settings),0,999

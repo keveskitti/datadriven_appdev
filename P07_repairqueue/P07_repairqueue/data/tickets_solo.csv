@@ -1,0 +1,25 @@
+TicketID,DeviceID,OpenedDate,PartCode,QuantityNeeded,Priority,ProblemDescription
+TK-4001,DV-28,2026-10-29,PT-NONE,1,Urgent,"Screen flickers and shows green lines. Not urgent, user has a spare device."
+TK-4002,DV-13,2026-10-12,PT-SCR,1,Normal,"Display stays black, external monitor works. Device gets very hot, smelled burnt plastic."
+TK-4003,DV-19,2026-09-17,PT-PHS,1,Normal,Cracked screen after a fall. Data is backed up to the cloud.
+TK-4004,DV-06,2026-09-25,PT-SCR,1,Low,Cracked screen after a fall.
+,DV-28,2026-10-29,PT-NONE,1,Urgent,Office apps crash on start. User has no backup of the thesis data on it.
+TK-4005,DV-06,2026-10-19,PT-NONE,1,Normal,Update failed and the system boots into recovery mode.
+TK-4006,DV-24,2026-10-06,PT-SSD,1,Normal,Disk is almost full and very slow.
+TK-4007,DV-29,2026-10-21,PT-FAN,1,Normal,Power button needs several presses.
+TK-4006,DV-14,2026-09-28,PT-FAN,1,Low,Device restarts randomly.
+TK-4008,DV-03,2026-10-14,PT-NONE,1,Urgent,Cracked screen after a fall. User can work on another machine meanwhile.
+TK-4009,DV-05,2026-09-08,PT-FAN,1,Normal,"Power button needs several presses. Battery looks swollen, the case does not close."
+TK-4063,UNKNOWN-01,2026-10-18,PT-NONE,1,Urgent,No network after the last update.
+TK-4010,DV-04,2026-10-29,PT-RAM,4,Normal,Desktop is very slow with large spreadsheets. Four RAM modules requested for the upgrade.
+TK-4011,DV-14,2026-09-28,PT-FAN,1,Low,Power button needs several presses.
+TK-4012,DV-20,2026-10-25,PT-PHS,1,Normal,Screen flickers and shows green lines.
+TK-4064,DV-28,2026-02-30,PT-NONE,1,Urgent,Device restarts randomly.
+TK-4013,DV-01,2026-09-30,PT-KBD,1,Low,Keyboard types double letters.
+TK-4014,DV-22,2026-10-15,PT-NONE,1,Normal,Cannot reach the VPN. Data is backed up to the cloud.
+TK-4015,DV-21,2026-10-19,PT-NONE,1,Normal,Update failed and the system boots into recovery mode. Important project files only exist on this disk.
+TK-4065,DV-24,2026-09-25,PT-BAT,-3,Normal,Login loop after password change. Important project files only exist on this disk.
+TK-4016,DV-27,2026-09-07,PT-KBD,1,Normal,"Coffee spilled on the keyboard, some keys stick. Not urgent, user has a spare device."
+TK-4017,DV-24,2026-09-25,PT-BAT,1,Normal,Battery drains in less than an hour.
+TK-4066,DV-04,2026-10-29,PT-RAM,4,LOW,Cracked screen after a fall. User can work on another machine meanwhile.
+TK-4018,DV-20,2026-10-18,PT-NONE,1,Urgent,"No network after the last update. Not urgent, user has a spare device."

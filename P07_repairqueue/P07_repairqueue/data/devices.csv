@@ -1,0 +1,31 @@
+DeviceID,Model,DeviceType,OSProduct,OSRelease,PurchaseDate,Department
+DV-01,Dell Latitude 5420,Laptop,ubuntu,20.04,2021-03-15,Informatics
+DV-02,Lenovo ThinkPad T14 Gen 3,Laptop,ubuntu,22.04,2023-02-01,Informatics
+DV-03,HP EliteDesk 800 G6,Desktop,debian,11,2020-11-20,Finance
+DV-04,HP ProDesk 400 G9,Desktop,debian,13,2025-09-05,Finance
+DV-05,MacBook Pro 14 (2021),Laptop,macos,13,2022-01-10,Design
+DV-06,MacBook Air 13 M2,Laptop,macos,15,2024-10-01,Marketing
+DV-07,iMac 24 (2023),Desktop,macos,14,2023-12-12,Design
+DV-08,iPhone 12,Phone,ios,16,2021-05-03,Sales
+DV-09,iPhone 15,Phone,ios,18,2024-02-20,Sales
+DV-10,Raspberry Pi 4 lab server,Server,debian,12,2022-06-30,Research Lab
+DV-11,Supermicro SYS-5019 lab server,Server,ubuntu,24.04,2024-08-15,Research Lab
+DV-12,Dell OptiPlex 7090,Desktop,ubuntu,24.04,2022-04-04,HR
+DV-13,Dell Latitude 5440,Laptop,ubuntu,24.04,2024-03-11,Informatics
+DV-14,Lenovo ThinkPad E14 Gen 5,Laptop,ubuntu,22.04,2023-10-02,Customer Service
+DV-15,HP EliteBook 840 G9,Laptop,ubuntu,22.04,2023-01-20,Finance
+DV-16,MacBook Air 13 M3,Laptop,macos,15,2025-03-03,Management
+DV-17,Lenovo ThinkCentre M70q,Desktop,debian,12,2023-05-15,Customer Service
+DV-18,Dell OptiPlex 3000,Desktop,debian,12,2022-09-01,Logistics
+DV-19,iPhone 13,Phone,ios,17,2022-03-01,Customer Service
+DV-20,iPhone 16,Phone,ios,18,2025-01-15,Management
+DV-21,Dell PowerEdge R650,Server,ubuntu,22.04,2023-06-01,IT Operations
+DV-22,HP ProLiant DL360 Gen10,Server,debian,11,2020-02-10,IT Operations
+DV-23,Lenovo ThinkPad X1 Carbon Gen 11,Laptop,ubuntu,24.04,2024-05-06,Management
+DV-24,HP ProBook 450 G10,Laptop,debian,12,2023-11-08,Logistics
+DV-25,Mac mini M2,Desktop,macos,14,2023-07-19,Marketing
+DV-26,iPhone 14,Phone,ios,17,2022-11-25,Logistics
+DV-27,Dell Latitude 3420,Laptop,ubuntu,20.04,2021-09-14,HR
+DV-28,HP EliteDesk 805 G8,Desktop,ubuntu,22.04,2022-02-28,HR
+DV-29,Lenovo ThinkPad T16 Gen 2,Laptop,ubuntu,24.04,2024-01-09,Research Lab
+DV-30,Dell Precision 3660,Desktop,ubuntu,24.04,2023-04-17,Design
