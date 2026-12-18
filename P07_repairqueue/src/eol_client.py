@@ -41,17 +41,3 @@ def is_eol(product: str, release: str, cache_dir: Path, as_of: date = AS_OF_DATE
                 eol_date = datetime.strptime(eol, "%Y-%m-%d").date()
                 return eol_date <= as_of, eol
     return False, "unknown"
-
-if __name__ == "__main__":
-    devices_path = BASE_DIR / "data" / "devices.csv"
-    cache_dir = BASE_DIR / "output" / "api_cache"
-
-    seen: set[tuple[str, str]] = set()
-    with devices_path.open("r", encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
-            seen.add((row["OSProduct"].strip(), row["OSRelease"].strip()))
-
-    for prod, rel in sorted(seen):
-        eol_flag, eol_val = is_eol(prod, rel, cache_dir)
-        status = "EOL" if eol_flag else "Supported"
-        print(f"{prod:8} {rel:6} -> {status:9} (eol: {eol_val})")

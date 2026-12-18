@@ -175,8 +175,3 @@ def run_rules(
         writer.writerows(cases_rows)
 
     return flags_rows, cases_rows
-
-
-if __name__ == "__main__":
-    flags, cases = run_rules()
-    print(f"Cases: {len(cases)} | Flags: {len(flags)}")

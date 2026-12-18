@@ -90,12 +90,3 @@ def validate_tickets(
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-if __name__ == "__main__":
-    valid, rejected = validate_tickets(
-        BASE_DIR / "data" / "tickets_team.csv",
-        BASE_DIR / "data" / "devices.csv",
-        BASE_DIR / "data" / "parts.csv",
-        BASE_DIR / "output" / "rejected_rows.csv",
-    )
-    print(f"Valid: {len(valid)} | Rejected: {len(rejected)}")
