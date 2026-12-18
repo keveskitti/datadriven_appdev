@@ -15,7 +15,7 @@ sys.path.insert(0, str(BASE_DIR / "src"))
 from validation import validate_tickets  # noqa: E402
 
 SYMPTOM_CATEGORIES = ("battery", "display", "network", "software", "storage", "other")
-DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")  # fixed default model, prev not available
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
 SYSTEM_PROMPT = """You classify IT repair ticket descriptions into a strict JSON object with three fields:
@@ -99,10 +99,10 @@ def call_gemini(text: str, model: str = DEFAULT_MODEL, max_retries: int = 4) -> 
         "x-goog-api-key": api_key,
     }
 
-    for attempt in range(max_retries):
+    for attempt in range(max_retries):  # updated for auto retries
         req = urllib.request.Request(url, data=body, headers=headers, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 resp_data = json.loads(resp.read().decode("utf-8"))
             raw_text = resp_data["candidates"][0]["content"]["parts"][0]["text"]
             return validate_extraction(json.loads(raw_text))
@@ -114,6 +114,13 @@ def call_gemini(text: str, model: str = DEFAULT_MODEL, max_retries: int = 4) -> 
                 time.sleep(wait)
                 continue
             raise RuntimeError(f"Gemini API error (HTTP {exc.code}): {err_body}") from exc
+        except (TimeoutError, urllib.error.URLError) as exc:
+            if attempt < max_retries - 1:
+                wait = 2 ** (attempt + 1)
+                print(f"Network/timeout error ({exc}) — retrying in {wait}s...")
+                time.sleep(wait)
+                continue
+            raise RuntimeError(f"Gemini API timeout/network error: {exc}") from exc
 
     raise RuntimeError("Gemini API call failed after retries.")
 
@@ -184,8 +191,3 @@ def extract_tickets(
         writer.writerows(rows)
 
     return rows, api_calls, cache_hits
-
-
-if __name__ == "__main__":
-    extracted_rows, calls, hits = extract_tickets()
-    print(f"Extracted: {len(extracted_rows)} | New API calls: {calls} | Cache hits: {hits}")

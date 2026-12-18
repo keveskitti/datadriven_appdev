@@ -1,10 +1,10 @@
-import validation
-import eol_client
-import rules
-
-from pathlib import Path
 import csv
+from pathlib import Path
 
+import eol_client
+import llm_extract
+import rules
+import validation
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -30,5 +30,10 @@ if __name__ == "__main__":
         status = "EOL" if eol_flag else "Supported"
         print(f"{prod:8} {rel:6} -> {status:9} (eol: {eol_val})")
 
+    # #13: Gemini extraction
+    extracted, calls, hits = llm_extract.extract_tickets()
+    print(f"Extracted: {len(extracted)} | New API calls: {calls} | Cache hits: {hits}")
+
+    # #10:
     flags, cases = rules.run_rules()
     print(f"Cases: {len(cases)} | Flags: {len(flags)}")
