@@ -5,6 +5,7 @@ import eol_client
 import llm_extract
 import rules
 import validation
+import llm_eval
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -37,3 +38,9 @@ if __name__ == "__main__":
     # #10:
     flags, cases = rules.run_rules()
     print(f"Cases: {len(cases)} | Flags: {len(flags)}")
+
+    # #14: Evaulation
+    scores = llm_eval.evaluate_dev_set()
+    for field, acc in scores.items():
+        status = "PASS" if acc >= 0.80 else "FAIL"
+        print(f"{field:18}: {acc:.0%} ({status})")

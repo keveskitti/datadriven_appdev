@@ -1,0 +1,11 @@
+DevID,gold_symptom_category,pred_symptom_category,symptom_match,gold_data_loss_risk,pred_data_loss_risk,data_loss_match,gold_safety_issue,pred_safety_issue,safety_match
+DEV-01,storage,storage,true,true,true,true,false,false,true
+DEV-02,display,display,true,false,false,true,false,false,true
+DEV-03,software,software,true,false,false,true,false,false,true
+DEV-04,battery,battery,true,false,false,true,true,true,true
+DEV-05,storage,storage,true,true,true,true,false,false,true
+DEV-06,software,software,true,false,false,true,false,false,true
+DEV-07,other,other,true,true,true,true,false,false,true
+DEV-08,network,network,true,false,false,true,false,false,true
+DEV-09,other,other,true,true,true,true,false,false,true
+DEV-10,software,software,true,false,false,true,false,false,true

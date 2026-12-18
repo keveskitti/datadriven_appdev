@@ -55,6 +55,13 @@
     "symptom_category": "network",
     "text": "Cannot reach the VPN. Data is backed up to the cloud."
   },
+  "29c9713e32fd1f0a97207976476533a58e4fcddf4eeb58aa9499c5677fd580ea": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "other",
+    "text": "Fan is very loud. Important project files only exist on this disk."
+  },
   "2b56753a844285575b9d753c222a1da3d51ea142c4244520de4d920e01b7f67f": {
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
@@ -75,6 +82,13 @@
     "safety_issue": false,
     "symptom_category": "software",
     "text": "Office apps crash on start. User has no backup of the thesis data on it."
+  },
+  "368893da9305ab78d1edab41387a70f28a8f6540ee9a51798017507e59a634a5": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "software",
+    "text": "Update failed and the system boots into recovery mode. Data is backed up to the cloud."
   },
   "36893dd59a488df3b40eec06facfa1e3bddbc1ff81979d2c793d6e6186a35c8b": {
     "data_loss_risk": false,
@@ -110,6 +124,13 @@
     "safety_issue": true,
     "symptom_category": "network",
     "text": "Wi-Fi keeps disconnecting. Battery looks swollen, the case does not close."
+  },
+  "4cd9ba88c4b783729c1fb2be82ff8869ac0b184f0a79c50c307d232db8201219": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "storage",
+    "text": "SMART warning about the SSD at boot. User has no backup of the thesis data on it."
   },
   "595bf316fc6c591e13155e13ba5dab43fe6004e574cae40f111ebbf8f2584d74": {
     "data_loss_risk": false,
@@ -152,6 +173,13 @@
     "safety_issue": false,
     "symptom_category": "software",
     "text": "Update failed and the system boots into recovery mode. Important project files only exist on this disk."
+  },
+  "701e8ed0670eb8e68d9770e0bf45b27e7a33c8224682c389eb435c341b330e2a": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "storage",
+    "text": "Clicking noise from the drive, files open slowly. Backup last ran three months ago."
   },
   "7bacd0238f95f17c09d5e8ed51d57f964da58755a014e38ddfa7140cf96a8527": {
     "data_loss_risk": true,
@@ -201,6 +229,13 @@
     "safety_issue": false,
     "symptom_category": "storage",
     "text": "SMART warning about the SSD at boot. Important project files only exist on this disk."
+  },
+  "ac9a263351f7f8b4454a0ad5140991706b35800b12158ac81b9b4b25a384d9ab": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "other",
+    "text": "Power button needs several presses. Important project files only exist on this disk."
   },
   "b36b242f74873ce16c0b5077eaf173d3af4912873200e02db8f85f50da84119a": {
     "data_loss_risk": false,
@@ -285,6 +320,13 @@
     "safety_issue": false,
     "symptom_category": "software",
     "text": "Office apps crash on start. Not urgent, user has a spare device."
+  },
+  "fd75c85bd40997dd07e1b02f013c90b3671bdc57d4a1b0f90e1675ba63526341": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": true,
+    "symptom_category": "battery",
+    "text": "Laptop only works while plugged in. Battery looks swollen, the case does not close."
   },
   "fd7cb18859a52ed1691e01e0a84cebe78f32292ad9040d82debbd4a343183b7e": {
     "data_loss_risk": true,

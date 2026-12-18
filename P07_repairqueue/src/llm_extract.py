@@ -12,7 +12,7 @@ from typing import Callable
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR / "src"))
 
-from validation import validate_tickets  # noqa: E402
+from validation import validate_tickets 
 
 SYMPTOM_CATEGORIES = ("battery", "display", "network", "software", "storage", "other")
 DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")  # fixed default model, prev not available
