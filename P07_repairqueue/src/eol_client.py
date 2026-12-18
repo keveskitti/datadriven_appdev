@@ -42,7 +42,7 @@ def is_eol(product: str, release: str, cache_dir: Path, as_of: date = AS_OF_DATE
                 return eol_date <= as_of, eol
     return False, "unknown"
 
-if __name__ == "main":
+if __name__ == "__main__":
     devices_path = BASE_DIR / "data" / "devices.csv"
     cache_dir = BASE_DIR / "output" / "api_cache"
 
