@@ -1,4 +1,18 @@
 {
+  "0292a608f6b75403004c38b4be04112218637b3a06e3a1475ec8ce8fd7c2e3c0": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "storage",
+    "text": "Disk is almost full and very slow. Data is backed up to the cloud."
+  },
+  "0b14cbaa9a57854876f3922a598a0e467b14b80c86528d5577d18cd22187eb4a": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "battery",
+    "text": "Battery not charging above 40%. Data is backed up to the cloud."
+  },
   "0fdbad7c64ee9ef9e74e5a00abcfd4f260e69e799d5120547d8fca0c09e45765": {
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
@@ -13,6 +27,27 @@
     "symptom_category": "other",
     "text": "Power button needs several presses."
   },
+  "14f2c36cf5879ba00a62ee5c64e7002ab9ce14aa6955056c228c8e0305bf1f48": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "display",
+    "text": "Display stays black, external monitor works."
+  },
+  "156e1f3951b870a8729ec559cd2f7a9a921372598160d2969760f2b900e2c483": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "other",
+    "text": "Power button needs several presses. Backup last ran three months ago."
+  },
+  "16cde9d501816850cc7d1ed8e467cd5628c9e06bef7aa5f71b9f9bf1b382d9a8": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": true,
+    "symptom_category": "battery",
+    "text": "Battery not charging above 40%. Device gets very hot, smelled burnt plastic."
+  },
   "1ce3a2ddee0ecdfa95048a1621548a823eadad2c3099f69da214343f6575a226": {
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
@@ -20,12 +55,54 @@
     "symptom_category": "network",
     "text": "Cannot reach the VPN. Data is backed up to the cloud."
   },
+  "29c9713e32fd1f0a97207976476533a58e4fcddf4eeb58aa9499c5677fd580ea": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "other",
+    "text": "Fan is very loud. Important project files only exist on this disk."
+  },
   "2b56753a844285575b9d753c222a1da3d51ea142c4244520de4d920e01b7f67f": {
     "data_loss_risk": true,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": false,
     "symptom_category": "storage",
     "text": "Disk is almost full and very slow."
+  },
+  "2d5276a1d024c5d3491b01be0b53de44fe2e06978a25ef47fe611fc82f4d2cf8": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "keyboard",
+    "text": "Keyboard types double letters. Data is backed up to the cloud."
+  },
+  "2e20d313cf098e05afd8434056b5108851501681045d7d6e305be7bc0ec7b53c": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "software",
+    "text": "Office apps crash on start. User has no backup of the thesis data on it."
+  },
+  "368893da9305ab78d1edab41387a70f28a8f6540ee9a51798017507e59a634a5": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "software",
+    "text": "Update failed and the system boots into recovery mode. Data is backed up to the cloud."
+  },
+  "36893dd59a488df3b40eec06facfa1e3bddbc1ff81979d2c793d6e6186a35c8b": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "network",
+    "text": "Cannot reach the VPN."
+  },
+  "3839536a5123e98f8b646bcb35f50943905bb89f589aa5b3a99b53477337269a": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "other",
+    "text": "Device restarts randomly."
   },
   "3b142c7e59c76aec3273570e3daedb378ebd602b45513f8bbd38e3cc3e4c2279": {
     "data_loss_risk": false,
@@ -41,12 +118,40 @@
     "symptom_category": "battery",
     "text": "Power button needs several presses. Battery looks swollen, the case does not close."
   },
+  "46f701ae118e2a04bd1cc08923c7e44de8532776e63683e25c2cb1e0d98e6d52": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": true,
+    "symptom_category": "network",
+    "text": "Wi-Fi keeps disconnecting. Battery looks swollen, the case does not close."
+  },
+  "4cd9ba88c4b783729c1fb2be82ff8869ac0b184f0a79c50c307d232db8201219": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "storage",
+    "text": "SMART warning about the SSD at boot. User has no backup of the thesis data on it."
+  },
   "595bf316fc6c591e13155e13ba5dab43fe6004e574cae40f111ebbf8f2584d74": {
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": false,
     "symptom_category": "display",
     "text": "Screen flickers and shows green lines. Not urgent, user has a spare device."
+  },
+  "5c6628d8012a9d1b2ce3ea204dae0de03b1086df2388876708f2faa785d2b5a4": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "network",
+    "text": "Wi-Fi keeps disconnecting. Not urgent, user has a spare device."
+  },
+  "6256467e422cb4f4186467618f6dc5e9dfbf234efe003f5f1b2dad5e65452550": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "network",
+    "text": "Wi-Fi keeps disconnecting."
   },
   "629917b62793a310cc5352f53cdd9ce948a653e0a7072f8d100cc58ad73d8364": {
     "data_loss_risk": false,
@@ -55,12 +160,40 @@
     "symptom_category": "software",
     "text": "Update failed and the system boots into recovery mode."
   },
+  "6595a366b127dd9a15f34cc6a54ce16bf75b38cb4c59b3cae6deb69e36a6b755": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "storage",
+    "text": "SMART warning about the SSD at boot. Not urgent, user has a spare device."
+  },
   "6956e18929a7e64e92438ff95e52c63dc5ab60ea9ae526c44a827e792a236781": {
     "data_loss_risk": true,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": false,
     "symptom_category": "software",
     "text": "Update failed and the system boots into recovery mode. Important project files only exist on this disk."
+  },
+  "701e8ed0670eb8e68d9770e0bf45b27e7a33c8224682c389eb435c341b330e2a": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "storage",
+    "text": "Clicking noise from the drive, files open slowly. Backup last ran three months ago."
+  },
+  "7bacd0238f95f17c09d5e8ed51d57f964da58755a014e38ddfa7140cf96a8527": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "display",
+    "text": "Display stays black, external monitor works. Backup last ran three months ago."
+  },
+  "818c513a42e0311bc08a241b6fd2970fe4655443c98bb5911488bf91664e3c99": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "software",
+    "text": "Login loop after password change."
   },
   "8797ed7b52f013075d38d57a334e9f963a73f19e8f9dc1a055c1056187fcf0d2": {
     "data_loss_risk": false,
@@ -69,6 +202,13 @@
     "symptom_category": "display",
     "text": "Cracked screen after a fall. User can work on another machine meanwhile."
   },
+  "92136ff21b076af88abe5ac39e012fd84fa6993ae1498773027e87f156e70d33": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "software",
+    "text": "Login loop after password change. Important project files only exist on this disk."
+  },
   "93369f389eda8828256f86d98fb62e9ad8cfadd7c4c77a01bd4f8f36603d3280": {
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
@@ -76,12 +216,40 @@
     "symptom_category": "display",
     "text": "Display stays black, external monitor works. Device gets very hot, smelled burnt plastic."
   },
+  "97192809c33e558fe6313e8f3ac7a386a22362c2cdc71f3b78327288abab93f5": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "network",
+    "text": "Cannot reach the VPN. Not urgent, user has a spare device."
+  },
+  "9c0e217d62ea27512a334de1ee99dfe13fb48b0e5cab84b839cf68c49ceb2a8e": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "storage",
+    "text": "SMART warning about the SSD at boot. Important project files only exist on this disk."
+  },
+  "ac9a263351f7f8b4454a0ad5140991706b35800b12158ac81b9b4b25a384d9ab": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "other",
+    "text": "Power button needs several presses. Important project files only exist on this disk."
+  },
   "b36b242f74873ce16c0b5077eaf173d3af4912873200e02db8f85f50da84119a": {
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": false,
     "symptom_category": "keyboard",
     "text": "Keyboard types double letters."
+  },
+  "b6d841848ba6c00f745ded791e5aad49ef10ae54b4c8d9df6a6f493ca0cfd0c5": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "network",
+    "text": "No network after the last update."
   },
   "b70fe1a50794ae7bab6e28a8c95e8fae87c65b91e586133fc41fe8945c595b34": {
     "data_loss_risk": false,
@@ -97,6 +265,27 @@
     "symptom_category": "keyboard",
     "text": "Coffee spilled on the keyboard, some keys stick. Not urgent, user has a spare device."
   },
+  "c8cd3a16ad3f47218416d22e27be15a65c709c678c4cd2818870524587e80ca8": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "network",
+    "text": "No network after the last update. User can work on another machine meanwhile."
+  },
+  "d403fbd28b1aff99cb16975d1aac801cef9db933754a32b9f1e3da3115bc1060": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "software",
+    "text": "Login loop after password change. Data is backed up to the cloud."
+  },
+  "dc5b11031472f22e4eaddc1db21b6cebd60c86d0a99ba49a96ce4ab6210f5f82": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "other",
+    "text": "Fan is very loud. Not urgent, user has a spare device."
+  },
   "ea57a21f049a51674cb44c2b11d5c5a4f9a6aa536c95bf4f10309d70477de5f3": {
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
@@ -111,11 +300,39 @@
     "symptom_category": "display",
     "text": "Screen flickers and shows green lines."
   },
+  "ef29a1ef2e8e037a01a3f62d243adf97ff03ae8313596e53a995833147a39f20": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "software",
+    "text": "Office apps crash on start."
+  },
   "f34ee902188c4f32c0dc3f6ac0204d271095426fe21af30684f8c94f6ecb38f3": {
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": false,
     "symptom_category": "display",
     "text": "Cracked screen after a fall."
+  },
+  "f3fb4977ee61d8a30857b0588e7dd2c9263c3aeb134da3b9b4278e3b70ab487d": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "software",
+    "text": "Office apps crash on start. Not urgent, user has a spare device."
+  },
+  "fd75c85bd40997dd07e1b02f013c90b3671bdc57d4a1b0f90e1675ba63526341": {
+    "data_loss_risk": false,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": true,
+    "symptom_category": "battery",
+    "text": "Laptop only works while plugged in. Battery looks swollen, the case does not close."
+  },
+  "fd7cb18859a52ed1691e01e0a84cebe78f32292ad9040d82debbd4a343183b7e": {
+    "data_loss_risk": true,
+    "model": "gemini-3.5-flash-lite",
+    "safety_issue": false,
+    "symptom_category": "network",
+    "text": "Cannot reach the VPN. Backup last ran three months ago."
   }
 }

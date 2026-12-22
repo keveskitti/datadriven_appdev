@@ -149,7 +149,7 @@ def run_rules(
         "OSRelease",
         "PartName",
         "Priority",
-        "SymptomCategory",
+        "symptom_category",
     ]
     with (output_dir / "cases.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=case_fields)

@@ -7,7 +7,7 @@ TK-4005,software,false,false,ok
 TK-4006,storage,true,false,ok
 TK-4007,other,false,false,ok
 TK-4008,display,false,false,ok
-TK-4009,other,false,true,ok
+TK-4009,battery,false,true,ok
 TK-4010,other,false,false,ok
 TK-4011,other,false,false,ok
 TK-4012,display,false,false,ok
