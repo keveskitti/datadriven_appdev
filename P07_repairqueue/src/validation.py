@@ -1,4 +1,5 @@
 import csv
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -9,6 +10,27 @@ def load_valid_keys(csv_path: Path, key_col: str) -> set[str]:
     with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
         return {row[key_col].strip() for row in csv.DictReader(f) if row.get(key_col, "").strip()}
 
+def check_row(row: dict, seen_ids: set, devices: set, parts: set) -> str:
+    """Return the reason code of the FIRST failed check, or "" if the row is valid."""
+    ticket_id = row["TicketID"]
+    if not ticket_id:
+        return "MISSING_ID"
+    if ticket_id in seen_ids:
+        return "DUPLICATE_ID"
+    if row["DeviceID"] not in devices or row["PartCode"] not in parts:
+        return "UNKNOWN_REFERENCE"
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["OpenedDate"]):
+        return "INVALID_DATE"
+    try:
+        datetime.strptime(row["OpenedDate"], "%Y-%m-%d")
+    except ValueError:
+        return "INVALID_DATE"
+    qty = row["QuantityNeeded"]
+    if not re.fullmatch(r"\d+", qty) or not 1 <= int(qty) <= 20:
+        return "INVALID_VALUE"
+    if row["Priority"] not in VALID_PRIORITIES or not row["ProblemDescription"]:
+        return "INVALID_VALUE"
+    return ""
 
 def validate_tickets(
     tickets_path: Path,
