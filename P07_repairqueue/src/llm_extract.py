@@ -14,18 +14,19 @@ sys.path.insert(0, str(BASE_DIR / "src"))
 
 from validation import validate_tickets 
 
-SYMPTOM_CATEGORIES = ("battery", "display", "network", "software", "storage", "other")
+SYMPTOM_CATEGORIES = ("battery", "display", "keyboard", "network", "software", "storage", "other")
 DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")  # fixed default model, prev not available
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
 SYSTEM_PROMPT = """You classify IT repair ticket descriptions into a strict JSON object with three fields:
-- symptom_category: choose the single primary complaint category from ["battery", "display", "network", "software", "storage", "other"].
+- symptom_category: choose the single primary complaint category from ["battery", "display", "keyboard", "network", "software", "storage", "other"].
   - battery: battery drain, charging issues, swollen battery (when battery is the primary complaint)
   - display: cracked screen, black display, flickering, green lines, monitor issues
+  - keyboard: keys sticking or not working, double letters, liquid spilled on the keyboard
   - network: Wi-Fi, VPN, no network connectivity
   - software: app crashes, failed OS update, recovery mode, login loop, password issues
   - storage: disk full/slow, SSD SMART warning, clicking drive, storage failure
-  - other: power button, fan noise, keyboard/spill, slow performance/RAM, random restarts
+  - other: power button, fan noise, slow performance/RAM, random restarts
 - data_loss_risk: true if there is unbacked-up or stale-backup risk (e.g., no backup, backup months ago, important/thesis files only on this disk, failing drive without backup). False if explicitly backed up to the cloud or no data-loss indicator is mentioned.
 - safety_issue: true if there is a physical safety hazard (e.g., swollen battery / case won't close, very hot / overheating, burnt plastic smell, smoke, sparks, fire, shock). False otherwise.
 If a secondary sentence mentions a swollen battery or burnt smell alongside another symptom, keep symptom_category as the primary symptom and set safety_issue to true."""
@@ -42,6 +43,10 @@ RESPONSE_SCHEMA = {
     },
     "required": ["symptom_category", "data_loss_risk", "safety_issue"],
 }
+
+
+class GeminiError(RuntimeError):
+    """An API call that still fails after the retries."""
 
 
 def text_hash(text: str) -> str:
@@ -113,16 +118,16 @@ def call_gemini(text: str, model: str = DEFAULT_MODEL, max_retries: int = 4) -> 
                 print(f"HTTP {exc.code} — retrying in {wait}s...")
                 time.sleep(wait)
                 continue
-            raise RuntimeError(f"Gemini API error (HTTP {exc.code}): {err_body}") from exc
+            raise GeminiError(f"Gemini API error (HTTP {exc.code}): {err_body}") from exc
         except (TimeoutError, urllib.error.URLError) as exc:
             if attempt < max_retries - 1:
                 wait = 2 ** (attempt + 1)
                 print(f"Network/timeout error ({exc}) — retrying in {wait}s...")
                 time.sleep(wait)
                 continue
-            raise RuntimeError(f"Gemini API timeout/network error: {exc}") from exc
+            raise GeminiError(f"Gemini API timeout/network error: {exc}") from exc
 
-    raise RuntimeError("Gemini API call failed after retries.")
+    raise GeminiError("Gemini API call failed after retries.")
 
 
 def extract_one(
@@ -137,7 +142,11 @@ def extract_one(
     if key in cache:
         return validate_extraction(cache[key]), True
 
-    result = validate_extraction(call_fn(text))
+    try:
+        result = validate_extraction(call_fn(text))
+    except (ValueError, KeyError, IndexError):  # invalid answer: retry once
+        result = validate_extraction(call_fn(text))
+
     cache[key] = {
         "text": text.strip(),
         "model": DEFAULT_MODEL,
@@ -166,28 +175,40 @@ def extract_tickets(
     rows: list[dict] = []
     api_calls = 0
     cache_hits = 0
+    failed = 0
 
     for t in valid_tickets:
         tid = t["TicketID"].strip()
         desc = t["ProblemDescription"].strip()
-        extracted, hit = extract_one(desc, cache, cache_path=cache_path, call_fn=call_fn)
-        if hit:
-            cache_hits += 1
+        row = {
+            "RecordID": tid,
+            "symptom_category": "",
+            "data_loss_risk": "",
+            "safety_issue": "",
+            "ExtractionStatus": "failed",
+        }
+        try:
+            extracted, hit = extract_one(desc, cache, cache_path=cache_path, call_fn=call_fn)
+        except (GeminiError, ValueError, KeyError, IndexError) as exc:
+            print(f"{tid}: extraction failed ({exc})")
+            failed += 1
         else:
-            api_calls += 1
-
-        rows.append({
-            "TicketID": tid,
-            "symptom_category": extracted["symptom_category"],
-            "data_loss_risk": str(extracted["data_loss_risk"]).lower(),
-            "safety_issue": str(extracted["safety_issue"]).lower(),
-        })
+            cache_hits += int(hit)
+            api_calls += int(not hit)
+            row.update(
+                symptom_category=extracted["symptom_category"],
+                data_loss_risk=str(extracted["data_loss_risk"]).lower(),
+                safety_issue=str(extracted["safety_issue"]).lower(),
+                ExtractionStatus="ok",
+            )
+        rows.append(row)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    fieldnames = ["TicketID", "symptom_category", "data_loss_risk", "safety_issue"]
+    fieldnames = ["RecordID", "symptom_category", "data_loss_risk", "safety_issue", "ExtractionStatus"]
     with output_path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
 
+    print(f"Failed extractions: {failed}")
     return rows, api_calls, cache_hits

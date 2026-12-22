@@ -63,7 +63,7 @@
     "text": "Fan is very loud. Important project files only exist on this disk."
   },
   "2b56753a844285575b9d753c222a1da3d51ea142c4244520de4d920e01b7f67f": {
-    "data_loss_risk": false,
+    "data_loss_risk": true,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": false,
     "symptom_category": "storage",
@@ -73,7 +73,7 @@
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": false,
-    "symptom_category": "other",
+    "symptom_category": "keyboard",
     "text": "Keyboard types double letters. Data is backed up to the cloud."
   },
   "2e20d313cf098e05afd8434056b5108851501681045d7d6e305be7bc0ec7b53c": {
@@ -115,7 +115,7 @@
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": true,
-    "symptom_category": "battery",
+    "symptom_category": "other",
     "text": "Power button needs several presses. Battery looks swollen, the case does not close."
   },
   "46f701ae118e2a04bd1cc08923c7e44de8532776e63683e25c2cb1e0d98e6d52": {
@@ -223,13 +223,6 @@
     "symptom_category": "network",
     "text": "Cannot reach the VPN. Not urgent, user has a spare device."
   },
-  "9c0e217d62ea27512a334de1ee99dfe13fb48b0e5cab84b839cf68c49ceb2a8e": {
-    "data_loss_risk": true,
-    "model": "gemini-3.5-flash-lite",
-    "safety_issue": false,
-    "symptom_category": "storage",
-    "text": "SMART warning about the SSD at boot. Important project files only exist on this disk."
-  },
   "ac9a263351f7f8b4454a0ad5140991706b35800b12158ac81b9b4b25a384d9ab": {
     "data_loss_risk": true,
     "model": "gemini-3.5-flash-lite",
@@ -241,7 +234,7 @@
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": false,
-    "symptom_category": "other",
+    "symptom_category": "keyboard",
     "text": "Keyboard types double letters."
   },
   "b6d841848ba6c00f745ded791e5aad49ef10ae54b4c8d9df6a6f493ca0cfd0c5": {
@@ -262,7 +255,7 @@
     "data_loss_risk": false,
     "model": "gemini-3.5-flash-lite",
     "safety_issue": false,
-    "symptom_category": "other",
+    "symptom_category": "keyboard",
     "text": "Coffee spilled on the keyboard, some keys stick. Not urgent, user has a spare device."
   },
   "c8cd3a16ad3f47218416d22e27be15a65c709c678c4cd2818870524587e80ca8": {
@@ -271,13 +264,6 @@
     "safety_issue": false,
     "symptom_category": "network",
     "text": "No network after the last update. User can work on another machine meanwhile."
-  },
-  "d403fbd28b1aff99cb16975d1aac801cef9db933754a32b9f1e3da3115bc1060": {
-    "data_loss_risk": false,
-    "model": "gemini-3.5-flash-lite",
-    "safety_issue": false,
-    "symptom_category": "software",
-    "text": "Login loop after password change. Data is backed up to the cloud."
   },
   "dc5b11031472f22e4eaddc1db21b6cebd60c86d0a99ba49a96ce4ab6210f5f82": {
     "data_loss_risk": false,

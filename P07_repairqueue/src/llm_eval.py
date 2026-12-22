@@ -45,18 +45,18 @@ def evaluate_dev_set(
         dl_correct += int(dl_ok)
         safety_correct += int(safety_ok)
 
-        results.append({
-            "DevID": dev_id,
-            "gold_symptom_category": gold_cat,
-            "pred_symptom_category": pred_cat,
-            "symptom_match": str(cat_ok).lower(),
-            "gold_data_loss_risk": gold_dl,
-            "pred_data_loss_risk": pred_dl,
-            "data_loss_match": str(dl_ok).lower(),
-            "gold_safety_issue": gold_safety,
-            "pred_safety_issue": pred_safety,
-            "safety_match": str(safety_ok).lower(),
-        })
+        for field, gold, predicted, ok in (
+            ("symptom_category", gold_cat, pred_cat, cat_ok),
+            ("data_loss_risk", gold_dl, pred_dl, dl_ok),
+            ("safety_issue", gold_safety, pred_safety, safety_ok),
+        ):
+            results.append({
+                "DevID": dev_id,
+                "Field": field,
+                "Gold": gold,
+                "Predicted": predicted,
+                "Correct": str(ok).lower(),
+            })
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8", newline="") as f:
