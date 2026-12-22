@@ -51,28 +51,30 @@ CREATE TABLE api_eol(
 );
 
 CREATE TABLE extractions (
-    TicketID            TEXT PRIMARY KEY,
-    symptom_category    TEXT NOT NULL,
-    data_loss_risk      INTEGER NOT NULL,
-    safety_issue        INTEGER NOT NULL,
+    RecordID            TEXT PRIMARY KEY,
+    symptom_category    TEXT,
+    data_loss_risk      INTEGER,
+    safety_issue        INTEGER,
+    ExtractionStatus    TEXT NOT NULL,
 
-    FOREIGN KEY(TicketID) REFERENCES tickets(TicketID)
+    FOREIGN KEY(RecordID) REFERENCES tickets(TicketID)
 );
 
 CREATE TABLE flags (
-    TicketID    TEXT NOT NULL,
-    DeviceID    TEXT NOT NULL,
-    RuleCode    TEXT NOT NULL,
+    RecordID    TEXT NOT NULL,
+    RuleID      TEXT NOT NULL,
+    ReasonCode  TEXT NOT NULL,
+    Severity    TEXT NOT NULL,
+    RiskScore   REAL NOT NULL,
 
-    PRIMARY KEY (TicketID, RuleCode),
-    FOREIGN KEY(TicketID) REFERENCES tickets(TicketID),
-    FOREIGN KEY(DeviceID) REFERENCES devices(DeviceID)
+    PRIMARY KEY (RecordID, RuleID),
+    FOREIGN KEY(RecordID) REFERENCES tickets(TicketID)
 );
 
 CREATE TABLE cases(
     CaseID              TEXT PRIMARY KEY,
     Severity            TEXT NOT NULL,
-    RiskScore           INTEGER NOT NULL,
+    RiskScore           REAL NOT NULL,
     ReasonCodes         TEXT NOT NULL,
     Status              TEXT NOT NULL,
     Model               TEXT,
@@ -81,7 +83,6 @@ CREATE TABLE cases(
     PartName            TEXT,
     Priority            TEXT,
     symptom_category    TEXT,
-    ApprovalStatus      TEXT,
 
     FOREIGN KEY(CaseID) REFERENCES tickets(TicketID)
 );
@@ -156,8 +157,10 @@ def build_database():
     # Extractions table
     extractions = read_csv(OUT_DIR / "extractions.csv")
     for r in extractions:
-        r["data_loss_risk"] = int(r["data_loss_risk"].lower() == "true")
-        r["safety_issue"] = int(r["safety_issue"].lower() == "true")
+        ok = r["ExtractionStatus"] == "ok"
+        r["symptom_category"] = r["symptom_category"] if ok else None
+        for col in ("data_loss_risk", "safety_issue"):
+            r[col] = int(r[col] == "true") if ok else None
     insert_rows(con, "extractions", extractions)
 
     # Flags table
