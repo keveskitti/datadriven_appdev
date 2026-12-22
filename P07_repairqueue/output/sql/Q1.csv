@@ -1,0 +1,13 @@
+TicketID,Model,PartName,QuantityNeeded,StockQty,MissingQty
+TK-4002,Dell Latitude 5440,"Laptop display panel 14""",1,0,1
+TK-4003,iPhone 13,Phone screen assembly,1,0,1
+TK-4004,MacBook Air 13 M2,"Laptop display panel 14""",1,0,1
+TK-4012,iPhone 16,Phone screen assembly,1,0,1
+TK-4013,Dell Latitude 5420,Laptop keyboard,1,0,1
+TK-4016,Dell Latitude 3420,Laptop keyboard,1,0,1
+TK-4023,Lenovo ThinkPad T14 Gen 3,"Laptop display panel 14""",1,0,1
+TK-4034,Lenovo ThinkPad T14 Gen 3,"Laptop display panel 14""",1,0,1
+TK-4045,HP EliteBook 840 G9,Laptop keyboard,1,0,1
+TK-4049,MacBook Air 13 M3,"Laptop display panel 14""",1,0,1
+TK-4052,Lenovo ThinkPad X1 Carbon Gen 11,"Laptop display panel 14""",1,0,1
+TK-4058,MacBook Pro 14 (2021),"Laptop display panel 14""",1,0,1

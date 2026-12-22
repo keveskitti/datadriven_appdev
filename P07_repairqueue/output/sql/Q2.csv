@@ -1,0 +1,5 @@
+DeviceType,TicketCount,UrgentCount,PartCostHUF
+Desktop,16,3,112000
+Laptop,26,3,668000
+Phone,10,3,96000
+Server,8,1,56000

@@ -1,0 +1,13 @@
+OSProduct,OSRelease,TicketCount,CaseCount,HighCaseCount
+debian,11,4,4,4
+debian,12,8,3,2
+debian,13,2,0,0
+ios,16,2,0,0
+ios,17,4,4,4
+ios,18,4,4,0
+macos,13,2,2,2
+macos,14,4,4,4
+macos,15,4,2,0
+ubuntu,20.04,4,4,4
+ubuntu,22.04,12,9,3
+ubuntu,24.04,10,7,6
