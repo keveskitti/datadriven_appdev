@@ -1,13 +1,12 @@
 import csv
 import json
-import urllib.request
+import requests
 from datetime import date, datetime
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 AS_OF_DATE = date(2026, 10, 30)
-API_BASE = "https://endoflife.date/api"
-
+API_BASE = "https://endoflife.date/api/v1/products"
 
 def fetch_product_cycles(product: str, cache_dir: Path) -> list[dict]:
     """Fetch release cycles for an OS product, using output/api_cache/<product>.json."""
@@ -19,13 +18,12 @@ def fetch_product_cycles(product: str, cache_dir: Path) -> list[dict]:
         return json.loads(cache_file.read_text(encoding="utf-8"))
 
     url = f"{API_BASE}/{product_key}.json"
-    req = urllib.request.Request(url, headers={"User-Agent": "P07-RepairQueue/1.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    resp = requests.get(f"{API_BASE}/{product_key}", timeout=15)
+    resp.raise_for_status()
+    data = resp.json()["result"]["releases"]
 
     cache_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return data
-
 
 def is_eol(product: str, release: str, cache_dir: Path, as_of: date = AS_OF_DATE) -> tuple[bool, str]:
     """Return (is_eol_bool, eol_value_str) for a given OS product and release."""
@@ -33,11 +31,10 @@ def is_eol(product: str, release: str, cache_dir: Path, as_of: date = AS_OF_DATE
     target = release.strip()
 
     for entry in cycles:
-        if str(entry.get("cycle", "")).strip() == target:
-            eol = entry.get("eol")
-            if isinstance(eol, bool):
-                return eol, str(eol)
-            if isinstance(eol, str):
+        if entry["name"] == target:
+            eol = entry.get("eolFrom")
+            if eol:
                 eol_date = datetime.strptime(eol, "%Y-%m-%d").date()
                 return eol_date <= as_of, eol
-    return False, "unknown"
+            return entry["isEol"], str(entry["isEol"])
+    raise ValueError(f"Release {release} of {product} not found in the API data")

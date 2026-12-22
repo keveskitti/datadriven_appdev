@@ -189,9 +189,13 @@ def extract_tickets(
         }
         try:
             extracted, hit = extract_one(desc, cache, cache_path=cache_path, call_fn=call_fn)
-        except (GeminiError, ValueError, KeyError, IndexError) as exc:
+        except (RuntimeError, ValueError, KeyError, IndexError) as exc:
+            if not os.getenv("GEMINI_API_KEY"):
+                raise  # missing key: stop the run
             print(f"{tid}: extraction failed ({exc})")
-            failed += 1
+            rows.append({"RecordID": tid, "symptom_category": "", "data_loss_risk": "",
+                         "safety_issue": "", "ExtractionStatus": "failed"})
+            continue
         else:
             cache_hits += int(hit)
             api_calls += int(not hit)
@@ -210,5 +214,5 @@ def extract_tickets(
         writer.writeheader()
         writer.writerows(rows)
 
-    print(f"Failed extractions: {failed}")
+    print(f"Failed extractions: {sum(r['ExtractionStatus'] == 'failed' for r in rows)}")
     return rows, api_calls, cache_hits
