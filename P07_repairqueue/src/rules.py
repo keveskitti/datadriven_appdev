@@ -1,5 +1,4 @@
 import csv
-import re
 from datetime import date, datetime
 from pathlib import Path
 
@@ -8,10 +7,15 @@ from validation import validate_tickets
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SAFETY_KEYWORDS = re.compile(
-    r"\b(smoke|smelled burnt|burnt plastic|swollen|battery|spark|fire|shock|hot|overheat|data loss|no backup)\b",
-    re.IGNORECASE,
-)
+# RuleID -> (ReasonCode, Severity)
+RULES = {
+    "R1": ("OS_END_OF_LIFE", "High"),
+    "R2": ("SAFETY_OR_DATA_RISK", "High"),
+    "R3": ("PART_SHORTAGE", "Medium"),
+    "R4": ("REPEAT_DEVICE", "Medium"),
+    "R5": ("PRIORITY_MISMATCH", "Medium"),
+}
+RISK_SCORE = {"High": 0.9, "Medium": 0.6}
 
 
 def load_csv_by_key(path: Path, key_col: str) -> dict[str, dict]:
@@ -20,7 +24,7 @@ def load_csv_by_key(path: Path, key_col: str) -> dict[str, dict]:
 
 
 def load_extractions(path: Path) -> dict[str, dict]:
-    """Load M2's extractions.csv keyed by TicketID if it exists."""
+    """Load extractions.csv keyed by TicketID if it exists."""
     if not path.exists():
         return {}
     with path.open("r", encoding="utf-8-sig", newline="") as f:
@@ -54,77 +58,62 @@ def evaluate_rules(
         pcode = t["PartCode"].strip()
         qty = int(t["QuantityNeeded"].strip())
         priority = t["Priority"].strip()
-        desc = t["ProblemDescription"].strip()
 
         dev = devices_by_id[did]
         part = parts_by_code[pcode]
-        stock_qty = int(part["StockQty"].strip())
-        unit_cost_huf = int(part["UnitCostHUF"].strip())
-        purchase_date = datetime.strptime(dev["PurchaseDate"].strip(), "%Y-%m-%d").date()
+        ext = extractions_by_id.get(tid)
+        has_ext = ext is not None and ext.get("ExtractionStatus", "ok") != "failed"
+        risky = has_ext and "true" in (
+            ext["safety_issue"].strip().lower(),
+            ext["data_loss_risk"].strip().lower(),
+        )
 
-        reasons: list[str] = []
-        score = 0
-
-        # R1: Safety or data-loss risk in description
-        if SAFETY_KEYWORDS.search(desc):
-            reasons.append("SAFETY_OR_DATA_RISK")
-            score += 40
-
-        # R2: OS release is End-of-Life as of AS_OF_DATE
         eol_flag, _ = is_eol(dev["OSProduct"], dev["OSRelease"], cache_dir, as_of=as_of)
+
+        matched: list[str] = []
         if eol_flag:
-            reasons.append("EOL_OS")
-            score += 25
-
-        # R3: Stock shortage for requested part quantity
-        if pcode != "PT-NONE" and qty > stock_qty:
-            reasons.append("STOCK_SHORTAGE")
-            score += 20
-
-        # R4: Repeat device (baseline threshold: 3+ tickets; tune to 4+ in #12)
+            matched.append("R1")
+        if risky:
+            matched.append("R2")
+        if qty > int(part["StockQty"].strip()):
+            matched.append("R3")
         if device_ticket_counts[did] >= 3:
-            reasons.append("REPEAT_DEVICE")
-            score += 15
+            matched.append("R4")
+        if has_ext and ((priority == "Urgent" and not risky) or (priority == "Low" and risky)):
+            matched.append("R5")
 
-        # R5: High-value / aging hardware or Urgent priority
-        age_days = (as_of - purchase_date).days
-        if priority == "Urgent" or (unit_cost_huf * qty >= 50000 and age_days >= 1095):
-            reasons.append("HIGH_VALUE_OR_URGENT")
-            score += 15
-
-        # Gap 1 fix: only create a case if at least one rule fired
-        if not reasons:
+        if not matched:
             continue
 
-        severity = "High" if score >= 50 else "Medium"
-        reason_str = ";".join(reasons)
-        symptom_cat = extractions_by_id.get(tid, {}).get("symptom_category", "").strip()
-
-        for code in reasons:
+        for rule_id in matched:
+            code, severity = RULES[rule_id]
             flags_rows.append({
-                "TicketID": tid,
-                "DeviceID": did,
-                "RuleCode": code,
+                "RecordID": tid,
+                "RuleID": rule_id,
+                "ReasonCode": code,
+                "Severity": severity,
+                "RiskScore": RISK_SCORE[severity],
             })
 
-        # Gap 2 fix: match P07 Review Queue SharePoint columns
+        severity = "High" if any(RULES[r][1] == "High" for r in matched) else "Medium"
         cases_rows.append({
             "CaseID": tid,
             "Severity": severity,
-            "RiskScore": score,
-            "ReasonCodes": reason_str,
+            "RiskScore": RISK_SCORE[severity],
+            "ReasonCodes": ";".join(RULES[r][0] for r in matched),
             "Status": "New",
             "Model": dev["Model"].strip(),
             "OSProduct": dev["OSProduct"].strip(),
             "OSRelease": dev["OSRelease"].strip(),
             "PartName": part["PartName"].strip(),
             "Priority": priority,
-            "symptom_category": symptom_cat,
-            "ApprovalStatus": "None",
+            "symptom_category": (ext or {}).get("symptom_category", "").strip(),
         })
 
-    return flags_rows, cases_rows
+    flags_rows.sort(key=lambda r: (r["RecordID"], r["RuleID"]))
+    cases_rows.sort(key=lambda r: (-r["RiskScore"], r["CaseID"]))
 
+    return flags_rows, cases_rows
 
 def run_rules(
     data_dir: Path = BASE_DIR / "data",
@@ -151,7 +140,7 @@ def run_rules(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     with (output_dir / "flags.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["TicketID", "DeviceID", "RuleCode"])
+        writer = csv.DictWriter(f, fieldnames=["RecordID", "RuleID", "ReasonCode", "Severity", "RiskScore"])
         writer.writeheader()
         writer.writerows(flags_rows)
 

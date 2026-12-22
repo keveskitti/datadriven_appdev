@@ -1,42 +1,42 @@
 CaseID,Severity,RiskScore,ReasonCodes,Status,Model,OSProduct,OSRelease,PartName,Priority,symptom_category,ApprovalStatus
-TK-4001,Medium,15,HIGH_VALUE_OR_URGENT,New,HP EliteDesk 805 G8,ubuntu,22.04,No part needed (software or settings),Urgent,display,None
-TK-4002,High,60,SAFETY_OR_DATA_RISK;STOCK_SHORTAGE,New,Dell Latitude 5440,ubuntu,24.04,"Laptop display panel 14""",Normal,display,None
-TK-4003,Medium,45,EOL_OS;STOCK_SHORTAGE,New,iPhone 13,ios,17,Phone screen assembly,Normal,display,None
-TK-4004,Medium,20,STOCK_SHORTAGE,New,MacBook Air 13 M2,macos,15,"Laptop display panel 14""",Low,display,None
-TK-4008,Medium,40,EOL_OS;HIGH_VALUE_OR_URGENT,New,HP EliteDesk 800 G6,debian,11,No part needed (software or settings),Urgent,display,None
-TK-4009,High,65,SAFETY_OR_DATA_RISK;EOL_OS,New,MacBook Pro 14 (2021),macos,13,Cooling fan,Normal,battery,None
-TK-4012,Medium,20,STOCK_SHORTAGE,New,iPhone 16,ios,18,Phone screen assembly,Normal,display,None
-TK-4013,Medium,45,EOL_OS;STOCK_SHORTAGE,New,Dell Latitude 5420,ubuntu,20.04,Laptop keyboard,Low,other,None
-TK-4014,Medium,25,EOL_OS,New,HP ProLiant DL360 Gen10,debian,11,No part needed (software or settings),Normal,network,None
-TK-4016,Medium,45,EOL_OS;STOCK_SHORTAGE,New,Dell Latitude 3420,ubuntu,20.04,Laptop keyboard,Normal,other,None
-TK-4017,Medium,40,SAFETY_OR_DATA_RISK,New,HP ProBook 450 G10,debian,12,Laptop battery (generic),Normal,battery,None
-TK-4018,Medium,15,HIGH_VALUE_OR_URGENT,New,iPhone 16,ios,18,No part needed (software or settings),Urgent,network,None
-TK-4019,Medium,25,EOL_OS,New,iMac 24 (2023),macos,14,No part needed (software or settings),Normal,display,None
-TK-4021,Medium,40,SAFETY_OR_DATA_RISK,New,Lenovo ThinkPad X1 Carbon Gen 11,ubuntu,24.04,Laptop battery (generic),Normal,battery,None
-TK-4023,High,50,STOCK_SHORTAGE;REPEAT_DEVICE;HIGH_VALUE_OR_URGENT,New,Lenovo ThinkPad T14 Gen 3,ubuntu,22.04,"Laptop display panel 14""",Normal,display,None
-TK-4024,High,65,SAFETY_OR_DATA_RISK;EOL_OS,New,iPhone 14,ios,17,No part needed (software or settings),Normal,battery,None
-TK-4025,Medium,40,SAFETY_OR_DATA_RISK,New,Lenovo ThinkPad T16 Gen 2,ubuntu,24.04,Laptop battery (generic),Normal,battery,None
-TK-4026,Medium,30,REPEAT_DEVICE;HIGH_VALUE_OR_URGENT,New,HP EliteBook 840 G9,ubuntu,22.04,No part needed (software or settings),Urgent,network,None
-TK-4028,Medium,25,EOL_OS,New,HP ProLiant DL360 Gen10,debian,11,Cooling fan,Normal,other,None
-TK-4029,High,55,SAFETY_OR_DATA_RISK;HIGH_VALUE_OR_URGENT,New,Dell OptiPlex 7090,ubuntu,24.04,No part needed (software or settings),Urgent,software,None
-TK-4031,Medium,25,EOL_OS,New,iPhone 13,ios,17,No part needed (software or settings),Normal,software,None
-TK-4033,Medium,25,EOL_OS,New,iMac 24 (2023),macos,14,Cooling fan,Low,other,None
-TK-4034,High,50,STOCK_SHORTAGE;REPEAT_DEVICE;HIGH_VALUE_OR_URGENT,New,Lenovo ThinkPad T14 Gen 3,ubuntu,22.04,"Laptop display panel 14""",Normal,display,None
-TK-4037,Medium,15,REPEAT_DEVICE,New,HP EliteBook 840 G9,ubuntu,22.04,No part needed (software or settings),Low,network,None
-TK-4039,High,80,SAFETY_OR_DATA_RISK;EOL_OS;HIGH_VALUE_OR_URGENT,New,Dell Latitude 3420,ubuntu,20.04,No part needed (software or settings),Urgent,software,None
-TK-4040,Medium,25,EOL_OS,New,Dell Latitude 5420,ubuntu,20.04,SSD 512 GB,Normal,storage,None
-TK-4041,High,65,SAFETY_OR_DATA_RISK;EOL_OS,New,HP EliteDesk 800 G6,debian,11,No part needed (software or settings),Normal,network,None
-TK-4043,Medium,40,SAFETY_OR_DATA_RISK,New,Dell Latitude 5440,ubuntu,24.04,No part needed (software or settings),Normal,network,None
-TK-4044,Medium,25,EOL_OS,New,iPhone 14,ios,17,No part needed (software or settings),Normal,network,None
-TK-4045,Medium,35,STOCK_SHORTAGE;REPEAT_DEVICE,New,HP EliteBook 840 G9,ubuntu,22.04,Laptop keyboard,Normal,other,None
-TK-4046,Medium,15,HIGH_VALUE_OR_URGENT,New,iPhone 15,ios,18,No part needed (software or settings),Urgent,network,None
-TK-4047,Medium,15,HIGH_VALUE_OR_URGENT,New,iPhone 15,ios,18,No part needed (software or settings),Urgent,network,None
-TK-4048,Medium,15,REPEAT_DEVICE,New,Lenovo ThinkPad T14 Gen 3,ubuntu,22.04,SSD 512 GB,Normal,storage,None
-TK-4049,Medium,20,STOCK_SHORTAGE,New,MacBook Air 13 M3,macos,15,"Laptop display panel 14""",Normal,display,None
-TK-4052,Medium,20,STOCK_SHORTAGE,New,Lenovo ThinkPad X1 Carbon Gen 11,ubuntu,24.04,"Laptop display panel 14""",Normal,display,None
-TK-4053,Medium,40,SAFETY_OR_DATA_RISK,New,iPhone 12,ios,16,No part needed (software or settings),Normal,battery,None
-TK-4054,Medium,25,EOL_OS,New,Mac mini M2,macos,14,SSD 512 GB,Normal,storage,None
-TK-4055,Medium,15,HIGH_VALUE_OR_URGENT,New,Raspberry Pi 4 lab server,debian,12,No part needed (software or settings),Urgent,software,None
-TK-4057,Medium,25,EOL_OS,New,Mac mini M2,macos,14,Cooling fan,Normal,other,None
-TK-4058,High,60,EOL_OS;STOCK_SHORTAGE;HIGH_VALUE_OR_URGENT,New,MacBook Pro 14 (2021),macos,13,"Laptop display panel 14""",Urgent,display,None
-TK-4059,Medium,15,REPEAT_DEVICE,New,HP EliteBook 840 G9,ubuntu,22.04,No part needed (software or settings),Normal,software,None
+TK-4002,High,0.9,SAFETY_OR_DATA_RISK;PART_SHORTAGE,New,Dell Latitude 5440,ubuntu,24.04,"Laptop display panel 14""",Normal,display,
+TK-4003,High,0.9,OS_END_OF_LIFE;PART_SHORTAGE,New,iPhone 13,ios,17,Phone screen assembly,Normal,display,
+TK-4008,High,0.9,OS_END_OF_LIFE;PRIORITY_MISMATCH,New,HP EliteDesk 800 G6,debian,11,No part needed (software or settings),Urgent,display,
+TK-4009,High,0.9,OS_END_OF_LIFE;SAFETY_OR_DATA_RISK,New,MacBook Pro 14 (2021),macos,13,Cooling fan,Normal,battery,
+TK-4013,High,0.9,OS_END_OF_LIFE;PART_SHORTAGE,New,Dell Latitude 5420,ubuntu,20.04,Laptop keyboard,Low,other,
+TK-4014,High,0.9,OS_END_OF_LIFE,New,HP ProLiant DL360 Gen10,debian,11,No part needed (software or settings),Normal,network,
+TK-4015,High,0.9,SAFETY_OR_DATA_RISK,New,Dell PowerEdge R650,ubuntu,22.04,No part needed (software or settings),Normal,software,
+TK-4016,High,0.9,OS_END_OF_LIFE;PART_SHORTAGE,New,Dell Latitude 3420,ubuntu,20.04,Laptop keyboard,Normal,other,
+TK-4019,High,0.9,OS_END_OF_LIFE,New,iMac 24 (2023),macos,14,No part needed (software or settings),Normal,display,
+TK-4021,High,0.9,SAFETY_OR_DATA_RISK,New,Lenovo ThinkPad X1 Carbon Gen 11,ubuntu,24.04,Laptop battery (generic),Normal,battery,
+TK-4023,High,0.9,SAFETY_OR_DATA_RISK;PART_SHORTAGE;REPEAT_DEVICE,New,Lenovo ThinkPad T14 Gen 3,ubuntu,22.04,"Laptop display panel 14""",Normal,display,
+TK-4024,High,0.9,OS_END_OF_LIFE,New,iPhone 14,ios,17,No part needed (software or settings),Normal,battery,
+TK-4028,High,0.9,OS_END_OF_LIFE;SAFETY_OR_DATA_RISK,New,HP ProLiant DL360 Gen10,debian,11,Cooling fan,Normal,other,
+TK-4029,High,0.9,SAFETY_OR_DATA_RISK,New,Dell OptiPlex 7090,ubuntu,24.04,No part needed (software or settings),Urgent,software,
+TK-4031,High,0.9,OS_END_OF_LIFE,New,iPhone 13,ios,17,No part needed (software or settings),Normal,software,
+TK-4033,High,0.9,OS_END_OF_LIFE,New,iMac 24 (2023),macos,14,Cooling fan,Low,other,
+TK-4036,High,0.9,SAFETY_OR_DATA_RISK,New,Dell OptiPlex 3000,debian,12,No part needed (software or settings),Normal,software,
+TK-4037,High,0.9,SAFETY_OR_DATA_RISK;REPEAT_DEVICE;PRIORITY_MISMATCH,New,HP EliteBook 840 G9,ubuntu,22.04,No part needed (software or settings),Low,network,
+TK-4039,High,0.9,OS_END_OF_LIFE;SAFETY_OR_DATA_RISK,New,Dell Latitude 3420,ubuntu,20.04,No part needed (software or settings),Urgent,software,
+TK-4040,High,0.9,OS_END_OF_LIFE;SAFETY_OR_DATA_RISK,New,Dell Latitude 5420,ubuntu,20.04,SSD 512 GB,Normal,storage,
+TK-4041,High,0.9,OS_END_OF_LIFE;SAFETY_OR_DATA_RISK,New,HP EliteDesk 800 G6,debian,11,No part needed (software or settings),Normal,network,
+TK-4043,High,0.9,SAFETY_OR_DATA_RISK,New,Dell Latitude 5440,ubuntu,24.04,No part needed (software or settings),Normal,network,
+TK-4044,High,0.9,OS_END_OF_LIFE,New,iPhone 14,ios,17,No part needed (software or settings),Normal,network,
+TK-4054,High,0.9,OS_END_OF_LIFE,New,Mac mini M2,macos,14,SSD 512 GB,Normal,storage,
+TK-4057,High,0.9,OS_END_OF_LIFE,New,Mac mini M2,macos,14,Cooling fan,Normal,other,
+TK-4058,High,0.9,OS_END_OF_LIFE;PART_SHORTAGE;PRIORITY_MISMATCH,New,MacBook Pro 14 (2021),macos,13,"Laptop display panel 14""",Urgent,display,
+TK-4060,High,0.9,SAFETY_OR_DATA_RISK,New,Supermicro SYS-5019 lab server,ubuntu,24.04,SSD 512 GB,Normal,storage,
+TK-4001,Medium,0.6,PRIORITY_MISMATCH,New,HP EliteDesk 805 G8,ubuntu,22.04,No part needed (software or settings),Urgent,display,
+TK-4004,Medium,0.6,PART_SHORTAGE,New,MacBook Air 13 M2,macos,15,"Laptop display panel 14""",Low,display,
+TK-4012,Medium,0.6,PART_SHORTAGE,New,iPhone 16,ios,18,Phone screen assembly,Normal,display,
+TK-4018,Medium,0.6,PRIORITY_MISMATCH,New,iPhone 16,ios,18,No part needed (software or settings),Urgent,network,
+TK-4026,Medium,0.6,REPEAT_DEVICE;PRIORITY_MISMATCH,New,HP EliteBook 840 G9,ubuntu,22.04,No part needed (software or settings),Urgent,network,
+TK-4034,Medium,0.6,PART_SHORTAGE;REPEAT_DEVICE,New,Lenovo ThinkPad T14 Gen 3,ubuntu,22.04,"Laptop display panel 14""",Normal,display,
+TK-4045,Medium,0.6,PART_SHORTAGE;REPEAT_DEVICE,New,HP EliteBook 840 G9,ubuntu,22.04,Laptop keyboard,Normal,other,
+TK-4046,Medium,0.6,PRIORITY_MISMATCH,New,iPhone 15,ios,18,No part needed (software or settings),Urgent,network,
+TK-4047,Medium,0.6,PRIORITY_MISMATCH,New,iPhone 15,ios,18,No part needed (software or settings),Urgent,network,
+TK-4048,Medium,0.6,REPEAT_DEVICE,New,Lenovo ThinkPad T14 Gen 3,ubuntu,22.04,SSD 512 GB,Normal,storage,
+TK-4049,Medium,0.6,PART_SHORTAGE,New,MacBook Air 13 M3,macos,15,"Laptop display panel 14""",Normal,display,
+TK-4052,Medium,0.6,PART_SHORTAGE,New,Lenovo ThinkPad X1 Carbon Gen 11,ubuntu,24.04,"Laptop display panel 14""",Normal,display,
+TK-4055,Medium,0.6,PRIORITY_MISMATCH,New,Raspberry Pi 4 lab server,debian,12,No part needed (software or settings),Urgent,software,
+TK-4059,Medium,0.6,REPEAT_DEVICE,New,HP EliteBook 840 G9,ubuntu,22.04,No part needed (software or settings),Normal,software,
