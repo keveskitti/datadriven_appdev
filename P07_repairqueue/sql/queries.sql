@@ -61,3 +61,28 @@ FROM history
 WHERE PreviousOpened IS NOT NULL
 ORDER BY DeviceID, OpenedDate, TicketID;
 
+-- PRECISION
+WITH judged AS (
+    SELECT f.RuleID, f.ReasonCode,
+           CASE
+               WHEN r.ReviewDecision IS NULL
+                    OR r.ReviewDecision NOT IN ('Confirmed', 'FalsePositive') THEN 'Excluded'
+               WHEN rc.CaseID IS NOT NULL THEN 'Confirmed'
+               ELSE 'NotConfirmed'
+           END AS Outcome
+    FROM flags f
+    LEFT JOIN reviews r
+        ON r.CaseID = f.RecordID
+    LEFT JOIN review_codes rc
+        ON rc.CaseID = f.RecordID AND rc.ReasonCode = f.ReasonCode
+)
+SELECT RuleID, ReasonCode,
+       COUNT(*) AS Flags,
+       SUM(Outcome = 'Confirmed') AS Confirmed,
+       SUM(Outcome = 'NotConfirmed') AS NotConfirmed,
+       SUM(Outcome = 'Excluded') AS Excluded,
+       ROUND(1.0 * SUM(Outcome = 'Confirmed')
+             / NULLIF(SUM(Outcome <> 'Excluded'), 0), 2) AS Precision
+FROM judged
+GROUP BY RuleID, ReasonCode
+ORDER BY RuleID;

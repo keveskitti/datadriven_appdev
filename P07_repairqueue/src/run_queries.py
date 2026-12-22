@@ -11,7 +11,7 @@ OUT_DIR = BASE_DIR / "output" / "sql"
 
 def load_queries(path):
     """Split the SQL file at the '-- Qn' marker lines -> {'Q1': 'SELECT ...', ...}."""
-    parts = re.split(r"^-- (Q\d+)\s*$", path.read_text(encoding="utf-8-sig"), flags=re.M)
+    parts = re.split(r"^-- (Q\d+|PRECISION)\s*$", path.read_text(encoding="utf-8-sig"), flags=re.M)
     # parts: [text before the first marker, name, query, name, query, ...]
     return {name: query.strip() for name, query in zip(parts[1::2], parts[2::2])}
 
@@ -33,7 +33,12 @@ def run_queries():
             header = [column[0] for column in cursor.description]
             rows = cursor.fetchall()
 
-            with (OUT_DIR / f"{name}.csv").open("w", encoding="utf-8", newline="") as f:
+            if name == "PRECISION":
+                out_path = BASE_DIR / "output" / "rule_precision.csv"
+            else:
+                out_path = OUT_DIR / f"{name}.csv"
+
+            with out_path.open("w", encoding="utf-8", newline="") as f:
                 writer = csv.writer(f)
                 writer.writerow(header)
                 writer.writerows(rows)
