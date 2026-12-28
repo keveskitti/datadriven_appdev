@@ -71,10 +71,3 @@ def evaluate_dev_set(
         "safety_issue": safety_correct / n,
     }
     return metrics
-
-
-if __name__ == "__main__":
-    scores = evaluate_dev_set()
-    for field, acc in scores.items():
-        status = "PASS" if acc >= 0.80 else "FAIL"
-        print(f"{field:18}: {acc:.0%} ({status})")

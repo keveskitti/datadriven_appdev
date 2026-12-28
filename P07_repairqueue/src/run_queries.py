@@ -46,7 +46,3 @@ def run_queries():
             print(f"{name}: {len(rows)} rows")
     finally:
         con.close()
-
-
-if __name__ == "__main__":
-    run_queries()

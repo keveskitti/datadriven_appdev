@@ -1,6 +1,6 @@
 # Pxx — <project title> (team / solo)
 
-Members: … (team) / Name (solo)
+Members: *Bokor Csongor, Kévés Kitti, Somogyi Boglárka*
 
 ## 1. Architecture
 
@@ -8,9 +8,14 @@ Members: … (team) / Name (solo)
 
 ## 2. Setup
 
-- Python version, `pip install -r requirements.txt`
-- Environment variables (names only, never values): `GEMINI_API_KEY`, `FLOW_URL`
-- Power Platform: list name, app name, flow names
+- Python version: `pip install -r requirements.txt`
+- Environment variables: `GEMINI_API_KEY`
+- Power Platform: 
+  - list name: **P07 Review Queue**
+  - app name: 
+  - flow names: **P07 - F1 Run Report**<br>
+    &emsp;&emsp;&emsp;&emsp;&emsp;&nbsp;&nbsp;**P07 - F2 Case Approval**<br>
+    &emsp;&emsp;&emsp;&emsp;&emsp;&nbsp;&nbsp;**P07 - F3 Urgent Safety Triage** 
 
 ## 3. Commands
 
@@ -24,13 +29,13 @@ Members: … (team) / Name (solo)
 
 ## 4. Results of the final run
 
-- Rows / accepted / rejected:
-- Flags per rule:
-- Cases (High / Medium):
+- Rows / accepted / rejected: **66 / 60 / 6**
+- Flags per rule: **R1: 18, R2: 17, R3: 12, R4: 7, R5: 9**
+- Cases (High / Medium): **29 / 14**
 
 ## 5. Database schema
 
-(diagram with tables, primary keys and foreign keys)
+
 
 ## 6. Gemini extraction
 
@@ -57,3 +62,4 @@ Members: … (team) / Name (solo)
 For each of the two extensions: what it does, how to run it, evidence (screenshots or link), what you checked.
 
 ## 10. Known limitations
+*THE LIMIT DOES NOT EXIST*
