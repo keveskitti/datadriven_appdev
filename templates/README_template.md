@@ -1,4 +1,4 @@
-# Pxx — <project title> (team / solo)
+# P07 — Repair Queue (team)
 
 Members: *Bokor Csongor, Kévés Kitti, Somogyi Boglárka*
 
@@ -35,7 +35,7 @@ Members: *Bokor Csongor, Kévés Kitti, Somogyi Boglárka*
 
 ## 5. Database schema
 
-
+<img width="1920" height="1080" alt="db_schema" src="https://github.com/user-attachments/assets/394403cc-47fc-46c7-851d-b4d0c6101dff" />
 
 ## 6. Gemini extraction
 
